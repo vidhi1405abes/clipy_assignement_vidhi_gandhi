@@ -2,6 +2,7 @@
 import { z } from "zod";
 import { readFile } from "node:fs/promises";
 import { joinUrl, ProviderError, requestJson } from "./http.js";
+import { normalizeLanguage } from "./language.js";
 import { groupWordsIntoSegments, toTimeline } from "../chunking.js";
 import type { AudioInput, EngineOutput } from "./common.js";
 
@@ -45,7 +46,7 @@ export async function transcribeElevenLabs(
   input.onProgress?.(1);
   return {
     segments: toTimeline(groupWordsIntoSegments(words)),
-    language: parsed.data.language_code ?? undefined,
+    language: normalizeLanguage(parsed.data.language_code),
     engine: `elevenlabs:${model}`,
     gaps: [],
   };

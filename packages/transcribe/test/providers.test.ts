@@ -54,7 +54,7 @@ describe("openai-compatible", () => {
       { startMs: 500, endMs: 1250, text: "hello world." },
       { startMs: 1500, endMs: 2000, text: "second" },
     ]);
-    expect(r.language).toBe("english");
+    expect(r.language).toBe("en");
     expect(r.engine).toBe("openai-compatible:whisper-1");
     expect(input.progress.at(-1)).toBe(1);
 
@@ -210,7 +210,7 @@ describe("assemblyai", () => {
       { startMs: 100, endMs: 3500, text: "One two." },
       { startMs: 5000, endMs: 5400, text: "Three" },
     ]);
-    expect(r.language).toBe("en_us");
+    expect(r.language).toBe("en");
     expect(r.engine).toBe("assemblyai");
     const [upload, create] = server.requests;
     expect(upload.headers.authorization).toBe(KEY);
@@ -270,7 +270,7 @@ describe("elevenlabs", () => {
       { startMs: 100, endMs: 3200, text: "Good morning." },
       { startMs: 5000, endMs: 5500, text: "Again" },
     ]);
-    expect(r.language).toBe("eng");
+    expect(r.language).toBe("en");
     expect(r.engine).toBe("elevenlabs:scribe_v2");
     const [req] = server.requests;
     expect(req.url).toBe("/v1/speech-to-text");
