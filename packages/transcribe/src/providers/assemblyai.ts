@@ -2,6 +2,7 @@
 import { z } from "zod";
 import { readFile } from "node:fs/promises";
 import { joinUrl, ProviderError, requestJson, sleep } from "./http.js";
+import { normalizeLanguage } from "./language.js";
 import { groupWordsIntoSegments, toTimeline } from "../chunking.js";
 import type { AudioInput, EngineOutput } from "./common.js";
 
@@ -81,7 +82,7 @@ export async function transcribeAssemblyAI(
   input.onProgress?.(1);
   return {
     segments: toTimeline(segments),
-    language: job.language_code ?? undefined,
+    language: normalizeLanguage(job.language_code),
     engine: `assemblyai${config.model ? `:${config.model}` : ""}`,
     gaps: [],
   };
